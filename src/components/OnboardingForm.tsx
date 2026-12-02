@@ -158,10 +158,21 @@ function toFieldValue(profile: ProfileData, key: keyof ProfileData): string {
 
 /** Multi-step onboarding. Progress is saved to the server on every
  * step, so closing the tab and coming back resumes where the user
- * left off. Every step can be skipped. */
-export function OnboardingForm({ profile }: { profile: ProfileData }) {
+ * left off. Every step can be skipped.
+ * In "edit" mode the same form edits a finished profile: it starts
+ * at the first step, never offers to skip, and saves without
+ * touching the onboarding pointer or done flag. */
+export function OnboardingForm({
+  mode = "onboarding",
+  profile,
+}: {
+  mode?: "onboarding" | "edit";
+  profile: ProfileData;
+}) {
   const router = useRouter();
-  const [step, setStep] = useState(Math.min(profile.onboardingStep, LAST_STEP));
+  const [step, setStep] = useState(
+    mode === "edit" ? 0 : Math.min(profile.onboardingStep, LAST_STEP),
+  );
   const [values, setValues] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
     for (const stepDef of STEPS) {
@@ -198,7 +209,11 @@ export function OnboardingForm({ profile }: { profile: ProfileData }) {
     try {
       const res = await fetch("/api/profile", {
         body: JSON.stringify(
-          skip ? { skip: true, step } : { fields: stepFields(step), step },
+          mode === "edit"
+            ? { fields: stepFields(step), mode: "edit", step }
+            : skip
+              ? { skip: true, step }
+              : { fields: stepFields(step), step },
         ),
         headers: { "Content-Type": "application/json" },
         method: "PATCH",
@@ -316,16 +331,24 @@ export function OnboardingForm({ profile }: { profile: ProfileData }) {
           onClick={() => submit(false)}
           disabled={busy}
         >
-          {busy ? "Saving…" : step === LAST_STEP ? "Finish" : "Save and continue"}
+          {busy
+            ? "Saving…"
+            : step === LAST_STEP
+              ? mode === "edit"
+                ? "Save"
+                : "Finish"
+              : "Save and continue"}
         </button>
-        <button
-          type="button"
-          className="btn-ghost"
-          onClick={() => submit(true)}
-          disabled={busy}
-        >
-          Skip this step
-        </button>
+        {mode === "onboarding" && (
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={() => submit(true)}
+            disabled={busy}
+          >
+            Skip this step
+          </button>
+        )}
       </div>
     </div>
   );

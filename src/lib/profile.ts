@@ -168,6 +168,27 @@ export async function skipOnboardingStep(
   });
 }
 
+/** Edit one step of an already-finished profile. Only the step's
+ * fields are written — the onboarding pointer and the done flag are
+ * left alone, so editing an early step never sends a finished user
+ * back to onboarding. Used by the /profile page, not by onboarding. */
+export async function saveProfileFields(
+  userId: string,
+  step: number,
+  fields: OnboardingFields,
+  db: PrismaClient = getPrisma(),
+): Promise<UserProfile> {
+  if (step < 0 || step > LAST_STEP) {
+    throw new Error(`Invalid onboarding step: ${step}`);
+  }
+  const data = pickStepFields(step, fields);
+  return db.userProfile.upsert({
+    create: { userId, ...data },
+    update: data,
+    where: { userId },
+  });
+}
+
 /** Fields counted toward the profile-completion percentage shown on
  * the dashboard. yearsExperience counts once it is above zero. */
 const COMPLETION_FIELDS = [

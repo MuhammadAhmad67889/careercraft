@@ -50,6 +50,9 @@ function NavContent({ email }: { email: string }) {
         <Link href="/job-search" className={linkClass("/job-search")}>
           Job search
         </Link>
+        <Link href="/profile" className={linkClass("/profile")}>
+          Profile
+        </Link>
         {COMING_SOON.map((item) => (
           <span
             key={item}

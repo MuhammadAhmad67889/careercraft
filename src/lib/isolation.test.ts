@@ -11,6 +11,7 @@ import {
   getOrCreateProfile,
   getProfileForUser,
   saveOnboardingStep,
+  saveProfileFields,
   skipOnboardingStep,
 } from "./profile";
 import { createSession, destroySession, userFromCookieValue } from "./session";
@@ -202,5 +203,45 @@ describe("password reset flow (real database via Prisma)", () => {
     const updated = await db.user.findUnique({ where: { id: user.id } });
     expect(verifyPassword("new-password-456", updated!.passwordHash)).toBe(true);
     expect(verifyPassword("password-123", updated!.passwordHash)).toBe(false);
+  });
+});
+
+describe("profile editing (finished profiles)", () => {
+  it("editing an early step keeps onboarding done and the pointer still", async () => {
+    const user = await makeUser("edit@example.com");
+
+    // Finish onboarding the long way: save every step.
+    await saveOnboardingStep(user.id, 0, { fullName: "Ed Example", country: "Pakistan" }, db);
+    await saveOnboardingStep(user.id, 1, { currentPosition: "Developer" }, db);
+    await saveOnboardingStep(user.id, 2, { workMode: "Remote" }, db);
+    await saveOnboardingStep(user.id, 3, { technicalSkills: "React" }, db);
+    const finished = await getProfileForUser(user.id, db);
+    expect(finished?.onboardingDone).toBe(true);
+    expect(finished?.onboardingStep).toBe(3);
+
+    // Edit step 0 the way /profile does.
+    const edited = await saveProfileFields(
+      user.id,
+      0,
+      { fullName: "Ed Edited", country: "Germany" },
+      db,
+    );
+    expect(edited.fullName).toBe("Ed Edited");
+    expect(edited.country).toBe("Germany");
+    expect(edited.onboardingDone).toBe(true);
+    expect(edited.onboardingStep).toBe(3);
+    // Untouched steps keep their values.
+    expect(edited.currentPosition).toBe("Developer");
+    expect(edited.technicalSkills).toBe("React");
+  });
+
+  it("editing writes only the editing user's row", async () => {
+    const userA = await makeUser("edit-a@example.com");
+    const userB = await makeUser("edit-b@example.com");
+    await saveOnboardingStep(userB.id, 0, { fullName: "Bee" }, db);
+    await saveProfileFields(userA.id, 0, { fullName: "Ay" }, db);
+
+    expect((await getProfileForUser(userA.id, db))?.fullName).toBe("Ay");
+    expect((await getProfileForUser(userB.id, db))?.fullName).toBe("Bee");
   });
 });

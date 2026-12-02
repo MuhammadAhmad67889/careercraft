@@ -1,55 +1,55 @@
 import Link from "next/link";
+import { DemoLoginButton } from "@/components/DemoLoginButton";
 import { getCurrentUser } from "@/lib/session";
 
-/** The nine product modules, in build order. Status labels are
- * honest: only the foundation (accounts, onboarding, dashboard)
- * exists today; the rest are labelled with the phase that builds
- * them. No invented metrics, testimonials, or logos anywhere. */
+/** The nine product modules. All nine are live: the badges say so
+ * plainly, and each card links to its module. No invented metrics,
+ * testimonials, or logos anywhere. */
 const MODULES = [
   {
     name: "AI Resume Builder",
     text: "Section editor, five templates, PDF export, and AI writing help that improves your words without inventing experience.",
-    status: "Phase 2",
+    href: "/resumes",
   },
   {
     name: "Job Matching",
     text: "Paste a job description and see a transparent compatibility score with matched and missing skills.",
-    status: "Phase 3",
+    href: "/jobs",
   },
   {
     name: "ATS Analyzer",
     text: "Structure, formatting, keyword, and readability checks with prioritized fixes. An estimate, never a pass guarantee.",
-    status: "Phase 3",
+    href: "/ats",
   },
   {
     name: "Cover Letters",
     text: "Personalized letters from your resume and the job description, in five tones, fully editable.",
-    status: "Phase 4",
+    href: "/cover-letters",
   },
   {
     name: "Application Tracker",
     text: "A Kanban board from Saved to Offer, with status history and analytics from your real records.",
-    status: "Phase 4",
+    href: "/applications",
   },
   {
     name: "Interview Prep",
     text: "Mock interviews one question at a time, with feedback on relevance, clarity, and completeness.",
-    status: "Phase 5",
+    href: "/interviews",
   },
   {
     name: "Career Roadmaps",
     text: "Skill gaps, a learning order, and weekly milestones toward your target role.",
-    status: "Phase 5",
+    href: "/roadmaps",
   },
   {
     name: "LinkedIn Optimizer",
     text: "Paste your profile text and get headline and About-section rewrite suggestions. No scraping, ever.",
-    status: "Phase 5",
+    href: "/linkedin",
   },
   {
     name: "Job Search Assistant",
     text: "Save jobs you find, filter by country and work mode, and catch duplicates. No fabricated listings.",
-    status: "Phase 5",
+    href: "/job-search",
   },
 ];
 
@@ -140,9 +140,7 @@ export default async function LandingPage() {
             Your Entire Career Journey, Powered by AI
           </h1>
           <p className="mt-5 max-w-2xl text-lg text-[var(--color-muted)]">
-            Build stronger resumes, discover your job compatibility, optimize
-            applications, and prepare for interviews, all from one intelligent
-            career platform.
+            Build stronger resumes, match real jobs, and prepare for interviews.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             {user ? (
@@ -152,29 +150,36 @@ export default async function LandingPage() {
             )}
             <a href="#features" className="btn-ghost">Explore Features</a>
           </div>
+          {!user && (
+            <div className="mt-4 max-w-xs">
+              <DemoLoginButton />
+              <p className="mt-2 text-sm text-[var(--color-muted)]">
+                No account needed. Look around with sample data.
+              </p>
+            </div>
+          )}
           <p className="note-box mt-8 max-w-2xl">
-            CareerCraft is in early development. Accounts, onboarding, and the
-            dashboard work today; the resume builder and AI tools are being
-            built phase by phase. Everything on this page says plainly what
-            exists and what is coming.
+            All nine modules are live today. AI features run in labelled
+            Demo mode until a key is added: the AI improves your words
+            without inventing experience, and scores are estimates, never
+            guarantees.
           </p>
         </section>
 
         <section id="features" className="py-12">
-          <h2 className="text-2xl font-bold">What CareerCraft will do</h2>
+          <h2 className="text-2xl font-bold">What CareerCraft does</h2>
           <p className="mt-2 max-w-2xl text-[var(--color-muted)]">
-            Nine modules, built in order. Each one ships when it works end to
-            end, not before.
+            Nine modules, all live. Each one works end to end.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {MODULES.map((mod) => (
-              <div key={mod.name} className="card">
+              <Link key={mod.name} href={mod.href} className="card">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="font-semibold">{mod.name}</h3>
-                  <span className="soon-badge">{mod.status}</span>
+                  <span className="soon-badge">Live</span>
                 </div>
                 <p className="mt-2 text-sm text-[var(--color-muted)]">{mod.text}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

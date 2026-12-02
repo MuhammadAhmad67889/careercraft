@@ -93,10 +93,6 @@ export default async function JobSearchPage(context: PageContext) {
         Nothing here is scraped or fetched for you.
       </p>
 
-      <div className="mt-6">
-        <JobForm />
-      </div>
-
       {duplicatePairs.length > 0 && (
         <section className="mt-6 space-y-3">
           <h2 className="font-semibold">
@@ -136,7 +132,7 @@ export default async function JobSearchPage(context: PageContext) {
         {jobs.length === 0 ? (
           <div className="card">
             <p className="text-sm text-[var(--color-muted)]">
-              No saved jobs yet. Add one above by pasting a posting or
+              No saved jobs yet. Add one below by pasting a posting or
               importing it from its URL, and it will show up here for
               filtering and matching.
             </p>
@@ -187,6 +183,13 @@ export default async function JobSearchPage(context: PageContext) {
             </div>
           ))
         )}
+      </section>
+
+      <section className="mt-6">
+        <h2 className="font-semibold">Add a job description</h2>
+        <div className="mt-3">
+          <JobForm />
+        </div>
       </section>
     </DashboardShell>
   );

@@ -5,6 +5,7 @@ import {
   LAST_STEP,
   onboardingFieldsSchema,
   saveOnboardingStep,
+  saveProfileFields,
   skipOnboardingStep,
 } from "@/lib/profile";
 import { clientIp, isRateLimited } from "@/lib/rateLimit";
@@ -28,7 +29,9 @@ export async function GET(req: NextRequest) {
 
 /** Save or skip one onboarding step.
  * Body: { step: number, fields?: {...} } — omit fields (or send
- * skip: true) to skip the step without writing anything. */
+ * skip: true) to skip the step without writing anything.
+ * Body with mode: "edit" saves one step of a finished profile
+ * without touching the onboarding pointer or done flag. */
 export async function PATCH(req: NextRequest) {
   if (isRateLimited(`profile:${clientIp(req)}`, 60, 60_000)) {
     return NextResponse.json(
@@ -46,6 +49,7 @@ export async function PATCH(req: NextRequest) {
 
   const body = (await req.json().catch(() => null)) as {
     fields?: unknown;
+    mode?: unknown;
     skip?: unknown;
     step?: unknown;
   } | null;
@@ -55,6 +59,20 @@ export async function PATCH(req: NextRequest) {
       { errors: { form: "Invalid onboarding step." } },
       { status: 400 },
     );
+  }
+
+  // Editing a finished profile: write only the step's fields and
+  // leave the onboarding pointer and done flag alone.
+  if (body?.mode === "edit") {
+    const parsed = onboardingFieldsSchema.safeParse(body?.fields ?? {});
+    if (!parsed.success) {
+      return NextResponse.json(
+        { errors: { form: "Some fields are invalid. Check and try again." } },
+        { status: 400 },
+      );
+    }
+    const profile = await saveProfileFields(user.id, step, parsed.data);
+    return NextResponse.json({ profile });
   }
 
   if (body?.skip === true) {
