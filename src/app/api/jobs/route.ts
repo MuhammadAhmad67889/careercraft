@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { requireUser } from "@/lib/apiAuth";
 import { createJobDescription, listJobDescriptions } from "@/lib/jobs";
-import { fetchJobTextFromUrl, JobImportError } from "@/lib/jobParse";
+import { fetchJobTextFromUrl, JobImportError } from "@/lib/jobImport";
 import { clientIp, isRateLimited } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";

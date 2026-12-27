@@ -3,10 +3,10 @@ import nodemailer from "nodemailer";
 /**
  * Send a plain-text email when SMTP is configured.
  *
- * In local dev SMTP is usually unset. Instead of failing, the link
- * is printed to the server console with a clear label, so password
- * reset still works end to end on a laptop. Production sets the
- * SMTP_* env vars and mail goes out for real.
+ * When SMTP is unset the mail is not sent and only that fact is
+ * logged. The body is never printed: it can carry a password
+ * reset link, and anyone who can read the logs could use it.
+ * Set the SMTP_* env vars to send mail for real.
  */
 export async function sendMail(input: {
   subject: string;
@@ -19,9 +19,7 @@ export async function sendMail(input: {
   const from = process.env.SMTP_FROM || user;
 
   if (!host || !user || !pass || !from) {
-    console.log(
-      `[mail:dev] SMTP not configured. Would send to ${input.to}: ${input.subject}\n${input.text}`,
-    );
+    console.log("[mail] SMTP not configured; email not sent.");
     return { delivered: false };
   }
 
