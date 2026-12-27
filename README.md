@@ -50,14 +50,16 @@ AI features run in a clearly labelled **Demo AI** mode until a free Groq key is
 added (`LLM_API_KEY`). In demo mode, AI-labelled features use built-in rules and
 templates built from your own data — the UI says so wherever it applies. With a
 key set, live model failures are shown as errors; the app never silently falls
-back to demo text. Billing is demo-only: plan limits are enforced server-side,
-but no real charges happen.
+back to demo text. Job URL import only reads public http/https pages on
+standard ports, with redirect, size and time limits; when a page cannot be
+read, the app says so and asks for pasted text instead. Billing is demo-only:
+plan limits are enforced server-side, but no real charges happen.
 
 ## Stack
 
 Next.js 16 + TypeScript (strict), Prisma 6 + Postgres (Neon in production,
 SQLite for local dev and tests), own auth (scrypt password hashing + signed
-session cookie), Tailwind CSS v4, Vitest (148 tests), GitHub Actions CI.
+session cookie), Tailwind CSS v4, Vitest (199 tests), GitHub Actions CI.
 
 ## Run locally
 
