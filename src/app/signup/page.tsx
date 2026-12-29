@@ -14,7 +14,7 @@ export default async function SignupPage() {
       </Link>
       <h1 className="mt-4 text-2xl font-bold">Create your account</h1>
       <p className="mt-2 text-sm text-[var(--color-muted)]">
-        Free to start. No card needed, billing is in demo mode.
+        Free to start. No card needed — paid plans are planned pricing only, not available to buy yet.
       </p>
       <div className="card mt-6">
         <AuthForm mode="signup" />

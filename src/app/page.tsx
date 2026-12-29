@@ -56,6 +56,7 @@ const MODULES = [
 const PLANS = [
   {
     name: "Free",
+    note: "The plan every account is on today.",
     price: "$0",
     features: [
       "1 active resume",
@@ -67,6 +68,7 @@ const PLANS = [
   },
   {
     name: "Pro",
+    note: "Planned pricing — not available to buy yet.",
     price: "$9.99 / month",
     features: [
       "Multiple resumes",
@@ -78,6 +80,7 @@ const PLANS = [
   },
   {
     name: "Premium",
+    note: "Planned pricing — not available to buy yet.",
     price: "$19.99 / month",
     features: [
       "Everything in Pro",
@@ -100,7 +103,7 @@ const FAQS = [
   },
   {
     q: "Is billing real yet?",
-    a: "Not yet. Plans and limits are enforced in the app, but checkout is in demo mode, no card is charged. Real payments come later, as a separate decision.",
+    a: "No. Pro and Premium are planned pricing only — not available to buy yet. There is no checkout and no card is ever asked for. Every account is on the Free plan, and its limits are enforced in the app. Real payments would come later, as a separate decision.",
   },
   {
     q: "Who is CareerCraft for?",
@@ -214,14 +217,16 @@ export default async function LandingPage() {
         <section id="pricing" className="py-12">
           <h2 className="text-2xl font-bold">Pricing</h2>
           <p className="mt-2 max-w-2xl text-[var(--color-muted)]">
-            Plan limits are enforced in the app. Checkout is in demo mode,
-            so no real charges until billing launches.
+            Planned pricing — Pro and Premium are not available to buy yet.
+            There is no checkout: every account is on the Free plan today,
+            and the Free limits below are the ones enforced in the app.
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {PLANS.map((plan) => (
               <div key={plan.name} className="card">
                 <h3 className="font-semibold">{plan.name}</h3>
                 <p className="mt-1 text-2xl font-bold">{plan.price}</p>
+                <p className="mt-1 text-sm text-[var(--color-muted)]">{plan.note}</p>
                 <ul className="mt-4 space-y-2 text-sm text-[var(--color-muted)]">
                   {plan.features.map((feature) => (
                     <li key={feature}>{feature}</li>
@@ -250,7 +255,7 @@ export default async function LandingPage() {
         <p className="mt-1">Build Your Career. One Application at a Time.</p>
         <p className="mt-3">
           Early development build. Scores shown in the app are estimates, not
-          guarantees. Demo billing, no real charges.
+          guarantees. Planned pricing only — nothing here can be bought yet, and no card is ever asked for.
         </p>
       </footer>
     </div>

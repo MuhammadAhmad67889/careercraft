@@ -1,7 +1,9 @@
 /**
- * Subscription plans and their limits. Billing is demo-only in the
- * MVP (no real charges), but limits are enforced server-side for
- * real, so the numbers here are the single source of truth.
+ * Subscription plans and their limits. Pro and Premium are planned
+ * pricing only — not available to buy yet, and there is no checkout —
+ * so every account is on Free. The Free limits are enforced
+ * server-side for real, so the numbers here are the single source of
+ * truth.
  */
 
 export type PlanId = "free" | "pro" | "premium";
@@ -64,7 +66,8 @@ export function resumeLimitMessage(planValue: string): string {
   return (
     `Your ${plan.label} plan allows ${plan.maxResumes} active ` +
     `${plan.maxResumes === 1 ? "resume" : "resumes"}. ` +
-    "Delete an existing resume or upgrade your plan to add another."
+    "Delete an existing resume to add another. Paid plans with higher " +
+    "limits are planned but not available to buy yet."
   );
 }
 
@@ -74,8 +77,8 @@ export function analysisLimitMessage(planValue: string): string {
   return (
     `Your ${plan.label} plan allows ${plan.maxAnalysesPerMonth} job-match ` +
     `${plan.maxAnalysesPerMonth === 1 ? "analysis" : "analyses"} per month, ` +
-    "and you have used them all. The count resets next month, or upgrade " +
-    "your plan for more."
+    "and you have used them all. The count resets next month. Paid " +
+    "plans with higher limits are planned but not available to buy yet."
   );
 }
 
@@ -85,8 +88,8 @@ export function coverLetterLimitMessage(planValue: string): string {
   return (
     `Your ${plan.label} plan allows ${plan.maxCoverLettersPerMonth} cover ` +
     `${plan.maxCoverLettersPerMonth === 1 ? "letter" : "letters"} per month, ` +
-    "and you have used them all. The count resets next month, or upgrade " +
-    "your plan for more."
+    "and you have used them all. The count resets next month. Paid " +
+    "plans with higher limits are planned but not available to buy yet."
   );
 }
 
@@ -96,8 +99,8 @@ export function interviewLimitMessage(planValue: string): string {
   return (
     `Your ${plan.label} plan allows ${plan.maxInterviewsPerMonth} mock ` +
     `${plan.maxInterviewsPerMonth === 1 ? "interview" : "interviews"} per month, ` +
-    "and you have used them all. The count resets next month, or upgrade " +
-    "your plan for more."
+    "and you have used them all. The count resets next month. Paid " +
+    "plans with higher limits are planned but not available to buy yet."
   );
 }
 
@@ -107,7 +110,8 @@ export function roadmapLimitMessage(planValue: string): string {
   return (
     `Your ${plan.label} plan allows ${plan.maxActiveRoadmaps} active ` +
     `${plan.maxActiveRoadmaps === 1 ? "roadmap" : "roadmaps"} at a time. ` +
-    "Delete an existing roadmap or upgrade your plan to add another."
+    "Delete an existing roadmap to add another. Paid plans with higher " +
+    "limits are planned but not available to buy yet."
   );
 }
 
@@ -117,7 +121,7 @@ export function linkedinLimitMessage(planValue: string): string {
   return (
     `Your ${plan.label} plan allows ${plan.maxLinkedInAnalysesPerMonth} LinkedIn ` +
     `${plan.maxLinkedInAnalysesPerMonth === 1 ? "analysis" : "analyses"} per month, ` +
-    "and you have used them all. The count resets next month, or upgrade " +
-    "your plan for more."
+    "and you have used them all. The count resets next month. Paid " +
+    "plans with higher limits are planned but not available to buy yet."
   );
 }

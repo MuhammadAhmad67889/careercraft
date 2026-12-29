@@ -164,8 +164,9 @@ export default async function DashboardPage() {
           </li>
         </ul>
         <p className="mt-3 text-sm text-[var(--color-muted)]">
-          Counts reset each calendar month. Billing is in demo mode, so no
-          real charges.
+          Counts reset each calendar month. Paid plans are planned pricing
+          only — not available to buy yet — so every account stays on Free
+          and nothing here charges you.
         </p>
       </section>
 

@@ -171,7 +171,8 @@ export function ResumeList({
       {atLimit && (
         <p className="note-box mt-4">
           You are at your {planLabel} plan limit. Delete a resume below to
-          create another, or upgrade your plan.
+          create another. Paid plans with higher limits are planned but
+          not available to buy yet.
         </p>
       )}
 

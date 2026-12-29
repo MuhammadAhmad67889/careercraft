@@ -52,8 +52,11 @@ templates built from your own data — the UI says so wherever it applies. With 
 key set, live model failures are shown as errors; the app never silently falls
 back to demo text. Job URL import only reads public http/https pages on
 standard ports, with redirect, size and time limits; when a page cannot be
-read, the app says so and asks for pasted text instead. Billing is demo-only:
-plan limits are enforced server-side, but no real charges happen.
+read, the app says so and asks for pasted text instead. Pricing is planned
+only: the landing page shows Pro at $9.99/month and Premium at $19.99/month
+as planned pricing, not available to buy yet. There is no checkout, no card
+is ever asked for, and every account is on the Free plan, whose limits are
+enforced server-side.
 
 ## Stack
 
